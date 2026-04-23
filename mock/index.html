@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mock Rapid7 Incidents</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body data-mock-rapid7="true">
+    <header class="topbar">
+      <h1>Инциденты</h1>
+      <div class="topbar-actions">
+        <span class="badge">5</span>
+        <span class="user">SOC Analyst</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="incidents">
+        <div class="filter-row">
+          <span class="filter">Тип инцидента: Обнаружение уязвимостей</span>
+          <input type="search" placeholder="Поиск...">
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Организация</th>
+              <th>ID</th>
+              <th>Тип инцидента</th>
+              <th>Уровень</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              class="incident-row is-selected"
+              data-incident-row
+              data-incident-id="22-05-818"
+              data-organization="Министерство инфраструктуры"
+              data-type="Обнаружение уязвимостей"
+              data-severity="High"
+              data-status="Расследование"
+              data-asset="srv-payments-01"
+              data-user="ivan.petrov"
+              data-summary="На сервере srv-payments-01 обнаружена критичная уязвимость в публичном сервисе. Требуется подтверждение владельца и план устранения."
+            >
+              <td>Министерство инф...</td>
+              <td>22-05-818</td>
+              <td>Обнаружение уязвимостей</td>
+              <td><span class="severity high">High</span></td>
+              <td>Расследование</td>
+            </tr>
+            <tr
+              class="incident-row"
+              data-incident-row
+              data-incident-id="22-08-1027"
+              data-organization="Центр реагирования"
+              data-type="Подозрительный вход"
+              data-severity="Medium"
+              data-status="Создан"
+              data-asset="vpn-gw-02"
+              data-user="petr.sidorov"
+              data-summary="Зафиксирован вход из нетипичной геолокации через VPN. Требуется проверить легитимность подключения."
+            >
+              <td>Центр реагировани...</td>
+              <td>22-08-1027</td>
+              <td>Подозрительный вход</td>
+              <td><span class="severity medium">Medium</span></td>
+              <td>Создан</td>
+            </tr>
+            <tr
+              class="incident-row"
+              data-incident-row
+              data-incident-id="22-09-51"
+              data-organization="Школа № 77"
+              data-type="Вредоносная активность"
+              data-severity="Critical"
+              data-status="Передан в SOC"
+              data-asset="win-admin-15"
+              data-user="admin.local"
+              data-summary="PowerShell запущен из офисного процесса. Нужно подтвердить, выполнялись ли регламентные работы."
+            >
+              <td>Школа № 77</td>
+              <td>22-09-51</td>
+              <td>Вредоносная активность</td>
+              <td><span class="severity critical">Critical</span></td>
+              <td>Передан в SOC</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <aside class="details">
+        <div class="tabs">
+          <button class="tab active">Инцидент</button>
+          <button class="tab">ГосСОПКА</button>
+        </div>
+
+        <section class="card">
+          <h2>Карточка инцидента</h2>
+          <dl>
+            <div>
+              <dt>ID</dt>
+              <dd data-detail-id>22-05-818</dd>
+            </div>
+            <div>
+              <dt>Организация</dt>
+              <dd data-detail-organization>Министерство инфраструктуры</dd>
+            </div>
+            <div>
+              <dt>Актив</dt>
+              <dd data-detail-asset>srv-payments-01</dd>
+            </div>
+            <div>
+              <dt>Пользователь</dt>
+              <dd data-detail-user>ivan.petrov</dd>
+            </div>
+          </dl>
+          <p data-incident-summary>
+            На сервере srv-payments-01 обнаружена критичная уязвимость в публичном сервисе.
+            Требуется подтверждение владельца и план устранения.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Действия</h2>
+          <div class="action-line">
+            <span>Без расширения здесь нет SOC-кнопки.</span>
+            <div data-extension-slot></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
